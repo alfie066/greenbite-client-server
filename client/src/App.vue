@@ -50,6 +50,11 @@
                 Basket and Order
               </button>
 
+              <button type="button" class="nav-link nav-button" :class="{ active: page === 'track' }"
+                :aria-current="page === 'staff' ? 'page' : undefined" @click="showPage('track')">
+                Track Order
+              </button>
+
               <button type="button" class="nav-link nav-button" :class="{ active: page === 'staff' }"
                 :aria-current="page === 'staff' ? 'page' : undefined" @click="showPage('staff')">
                 Staff View
@@ -213,34 +218,34 @@
 
 
               <div class="col-12">
-  <div class="dietary-match-panel">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-      <span class="fw-bold">Dietary & Preference Match</span>
+              <div class="dietary-match-panel">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                  <span class="fw-bold">Dietary & Preference Match</span>
 
-      <span class="small text-secondary">
-        {{ selectedDietaryTags.length }}
-        selected
-      </span>
-    </div>
+                  <span class="small text-secondary">
+                    {{ selectedDietaryTags.length }}
+                    selected
+                  </span>
+                </div>
 
-    <div class="d-flex flex-wrap gap-2">
-      <button
-        v-for="tag in dietaryTags"
-        :key="`dietary-match-${tag}`"
-        type="button"
-        class="dietary-match-button"
-        :class="{ active: selectedDietaryTags.includes(tag) }"
-        @click="toggleDietaryTag(tag)"
-      >
-        {{ tag }}
-      </button>
-    </div>
-  </div>
-</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button
+                    v-for="tag in dietaryTags"
+                    :key="`dietary-match-${tag}`"
+                    type="button"
+                    class="dietary-match-button"
+                    :class="{ active: selectedDietaryTags.includes(tag) }"
+                    @click="toggleDietaryTag(tag)"
+                  >
+                    {{ tag }}
+                  </button>
+                </div>
+              </div>
+            </div>
 
-<div class="col-12">
-  <div class="form-check">
-    <input id="availableOnly" v-model="availableOnly" class="form-check-input" type="checkbox">
+            <div class="col-12">
+              <div class="form-check">
+                <input id="availableOnly" v-model="availableOnly" class="form-check-input" type="checkbox">
 
                   <label class="form-check-label" for="availableOnly">
                     Show available items only
@@ -522,6 +527,25 @@
 
       </section>
     </div>
+
+
+    <section v-show="page === 'track'" class="container my-0">
+      <div class="card page-card staff-page shadow-sm border-0">
+        <div class="card-body p-4 p-lg-5">
+          <span class="badge greenbite-label mb-3">
+            Track your orders
+          </span>
+
+          <h2 class="display-6 fw-bold">
+            Your order list
+          </h2>
+
+          <p class="text-secondary">
+            Search an email address to view orders
+          </p>
+        </div>
+      </div>
+    </section>
 
 
     <section v-show="page === 'staff'" class="container my-0">
