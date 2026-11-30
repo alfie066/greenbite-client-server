@@ -532,17 +532,137 @@
     <section v-show="page === 'track'" class="container my-0">
       <div class="card page-card staff-page shadow-sm border-0">
         <div class="card-body p-4 p-lg-5">
-          <span class="badge greenbite-label mb-3">
-            Track your orders
-          </span>
+          <span class="badge greenbite-label mb-3">Track your orders</span>
 
-          <h2 class="display-6 fw-bold">
-            Your order list
-          </h2>
+          <h2 class="display-6 fw-bold">Your order list</h2>
 
-          <p class="text-secondary">
-            Search an email address to view orders
+          <div class="mb-3">
+            <label for="track-email" class="form-label">Email address</label>
+            <input
+              id="track-email"
+              v-model.trim="trackEmail"
+              type="email"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <p v-if="!trackEmail" class="text-muted mb-0">
+            Enter the email address you used to place your order.
           </p>
+
+          <p v-else-if="trackedRequests.length === 0" class="text-muted mb-0">
+            No requests or orders found for that email address.
+          </p>
+
+          <div v-else class="row g-4 mt-1">
+            <div
+              v-for="request in trackedRequests"
+              :key="request.id"
+              class="col-12 col-lg-6"
+            >
+              <article
+                class="card request-card h-100 shadow-sm border"
+                :class="{
+                  'request-card-order': request.requestType === 'Collection order',
+                  'request-card-enquiry': request.requestType === 'General enquiry'
+                }"
+              >
+                <div class="card-body d-flex flex-column">
+                  <div class="request-header d-flex justify-content-between align-items-center gap-3">
+                    <h3 class="h5 fw-bold mb-0 text-dark">
+                      {{ request.customerName || 'Anonymous' }}
+                    </h3>
+                    <span class="badge bg-light text-secondary border font-monospace">
+                      Ref: #{{ request.id }}
+                    </span>
+                  </div>
+
+                  <div class="request-meta">
+                    <div class="request-detail-grid">
+                      <div class="request-detail">
+                        <span class="request-detail-label">Email</span>
+                        <span class="request-detail-value">{{ request.customerEmail }}</span>
+                      </div>
+                      <div class="request-detail">
+                        <span class="request-detail-label">Collection Time</span>
+                        <span class="request-detail-value">
+                          {{ request.collectionTime || 'Not specified' }}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3 flex-grow-1">
+                    <strong class="text-dark d-block mb-2">Items Ordered:</strong>
+
+                    <div v-if="!request.basket?.length" class="text-muted small fst-italic">
+                      No items in basket for this request.
+                    </div>
+
+                    <div v-else class="d-flex flex-column gap-2">
+                      <div
+                        v-for="(item, idx) in request.basket"
+                        :key="idx"
+                        class="staff-order-item"
+                      >
+                        <div class="px-3 d-flex justify-content-between align-items-center">
+                          <div>
+                            <span class="fw-bold text-dark">
+                              {{ item.isCustom ? item.name : getMenuItem(item.id)?.name || 'Menu item' }}
+                              <span v-if="item.isCustom" class="custom-item-badge">CUSTOM</span>
+                            </span>
+                            <div class="small text-muted">
+                              £{{ Number((item.isCustom ? item.price : getMenuItem(item.id)?.price) ?? 0).toFixed(2) }} each
+                            </div>
+                          </div>
+
+                          <div class="text-end">
+                            <span class="fw-bold text-dark">
+                              £{{ (Number((item.isCustom ? item.price : getMenuItem(item.id)?.price) ?? 0) * (item.quantity ?? 1)).toFixed(2) }}
+                            </span>
+                            <div class="small text-muted">Qty: {{ item.quantity ?? 1 }}</div>
+                          </div>
+                        </div>
+
+                        <div v-if="item.isCustom" class="small text-secondary mt-2 mb-2 px-3">
+                          <div>
+                            <strong>Bread:</strong> {{ item.bread }} |
+                            <strong>Cheese:</strong> {{ item.cheese }}
+                          </div>
+                          <div v-if="item.toppings?.length">
+                            <strong>Toppings:</strong> {{ item.toppings.join(', ') }}
+                          </div>
+                          <div v-if="item.sauces?.length">
+                            <strong>Sauces:</strong> {{ item.sauces.join(', ') }}
+                          </div>
+                          <div v-if="item.extraNotes">
+                            <strong>Note:</strong> {{ item.extraNotes }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div
+                      v-if="request.basket?.length"
+                      class="order-total-row d-flex justify-content-between align-items-center"
+                    >
+                      <span class="fw-bold">Order Total:</span>
+                      <span class="fw-bold fs-6">
+                        £{{ calculateOrderTotal(request.basket).toFixed(2) }}
+                      </span>
+                    </div>
+
+                    <div class="request-message">
+                      <strong>Message: </strong>
+                      <span class="text-secondary">{{ request.customerMessage || 'None' }}</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -832,6 +952,7 @@ const customerEmail = ref('')
 const collectionTime = ref('')
 const customerMessage = ref('')
 const isBasketAnimating = ref(false)
+const trackEmail = ref('')
 
 let glowTimeout = null
 
@@ -843,6 +964,16 @@ const categories = computed(() => {
         .filter(Boolean)
     )
   ].sort()
+})
+
+const trackedRequests = computed(() => {
+  const email = trackEmail.value.trim().toLowerCase()
+
+  if (!email) return []
+
+  return requests.value.filter(
+    request => (request.customerEmail ?? '').trim().toLowerCase() === email
+  )
 })
 
 const dietaryTags = computed(() => {
@@ -938,7 +1069,7 @@ const availableMenuItems = computed(() => {
 
 function showPage(pageName) {
   page.value = pageName
-  if (page.value === 'staff') {
+  if (page.value === 'staff' || page.value === 'track') {
     fetchRequests()
   }
 
