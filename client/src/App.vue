@@ -537,7 +537,6 @@
           <h2 class="display-6 fw-bold">Your order list</h2>
 
           <div class="mb-3">
-            <label for="track-email" class="form-label">Email address</label>
             <input
               id="track-email"
               v-model.trim="trackEmail"
