@@ -47,7 +47,7 @@
                 active: page === 'request',
                 'basket-glow': isBasketAnimating
               }" :aria-current="page === 'request' ? 'page' : undefined" @click="showPage('request')">
-                Basket and Order
+                Basket and Order ({{ basket.reduce((total, item) => total + Number(item.quantity ?? 1), 0) }})
               </button>
 
               <button type="button" class="nav-link nav-button" :class="{ active: page === 'track' }"
@@ -953,6 +953,7 @@ const collectionTime = ref('')
 const customerMessage = ref('')
 const isBasketAnimating = ref(false)
 const trackEmail = ref('')
+
 
 let glowTimeout = null
 
