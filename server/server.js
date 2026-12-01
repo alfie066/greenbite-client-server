@@ -130,7 +130,7 @@ const menuItems = [
     image: '/images/Gourmet Bacon Smash Burger.jpg',
     category: 'Burgers',
     dietaryTags: [],
-    available: false
+    available: true
   },
   {
     id: 11,
@@ -200,7 +200,7 @@ const menuItems = [
   image: '/images/Caramel Iced Coffee.jpg',
   category: 'Drinks',
   dietaryTags: ['vegetarian'],
-  available: true
+  available: false
 },
 {
   id: 18,
