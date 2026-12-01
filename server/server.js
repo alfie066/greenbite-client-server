@@ -241,7 +241,11 @@ const sandwichOptions = {
     { name: 'Flatbread', price: 4.70 },
     { name: 'Gluten-Free Bread', price: 5.20 },
     { name: 'Herbs & Cheese', price: 4.90 },
-    { name: 'Whole Wheat', price: 4.60 }
+    { name: 'Whole Wheat', price: 4.60 },
+    { name: 'Sourdough', price: 5.00 },
+    { name: 'Ciabatta', price: 4.95 },
+    { name: 'Brioche Roll', price: 5.10 },
+    { name: 'Multigrain Seeded', price: 4.85 }
   ],
   cheeses: [
     { name: 'None', price: 0.00 },
@@ -249,7 +253,11 @@ const sandwichOptions = {
     { name: 'Monterey Jack', price: 0.50 },
     { name: 'Vegan Cheese', price: 0.60 },
     { name: 'Swiss', price: 0.50 },
-    { name: 'Mozzarella', price: 0.55 }
+    { name: 'Mozzarella', price: 0.55 },
+    { name: 'Provolone', price: 0.55 },
+    { name: 'Pepper Jack', price: 0.55 },
+    { name: 'Feta', price: 0.65 },
+    { name: 'Brie', price: 0.75 }
   ],
   toppings: [
     { name: 'Tomato', price: 0.25 },
@@ -260,7 +268,13 @@ const sandwichOptions = {
     { name: 'Sweetcorn', price: 0.20 },
     { name: 'Olives', price: 0.30 },
     { name: 'Spinach', price: 0.25 },
-    { name: 'Bell Peppers', price: 0.25 }
+    { name: 'Bell Peppers', price: 0.25 },
+    { name: 'Pickles', price: 0.25 },
+    { name: 'Avocado', price: 0.85 },
+    { name: 'Crispy Onions', price: 0.35 },
+    { name: 'Roasted Red Peppers', price: 0.40 },
+    { name: 'Rocket', price: 0.25 },
+    { name: 'Sun-Dried Tomatoes', price: 0.45 }
   ],
   sauces: [
     { name: 'Ketchup', price: 0.15 },
@@ -268,7 +282,12 @@ const sandwichOptions = {
     { name: 'BBQ', price: 0.20 },
     { name: 'Sweet Onion', price: 0.20 },
     { name: 'Garlic Mayo', price: 0.20 },
-    { name: 'Hot Chili', price: 0.20 }
+    { name: 'Hot Chili', price: 0.20 },
+    { name: 'Honey Mustard', price: 0.20 },
+    { name: 'Chipotle Southwest', price: 0.25 },
+    { name: 'Pesto Mayo', price: 0.30 },
+    { name: 'Ranch', price: 0.20 },
+    { name: 'Sriracha', price: 0.20 }
   ]
 }
 
