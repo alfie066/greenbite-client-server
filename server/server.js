@@ -141,7 +141,97 @@ const menuItems = [
     category: 'Pizza',
     dietaryTags: ['spicy'],
     available: true
-  }
+  },
+  {
+  id: 12,
+  name: 'BBQ Chicken Pizza',
+  description: 'BBQ chicken, mozzarella, red onion and smoky barbecue sauce.',
+  price: 8.5,
+  image: '/images/BBQ Chicken Pizza.jpg',
+  category: 'Pizza',
+  dietaryTags: [],
+  available: true
+},
+{
+  id: 13,
+  name: 'Veggie Supreme Pizza',
+  description: 'Peppers, mushrooms, red onion, sweetcorn and mozzarella.',
+  price: 7.9,
+  image: '/images/Veggie Supreme Pizza.jpg',
+  category: 'Pizza',
+  dietaryTags: ['vegetarian'],
+  available: true
+},
+{
+  id: 14,
+  name: 'Crispy Chicken Burger',
+  description: 'Crispy chicken fillet with lettuce, tomato and mayonnaise.',
+  price: 8.2,
+  image: '/images/Crispy Chicken Burger.jpg',
+  category: 'Burgers',
+  dietaryTags: [],
+  available: true
+},
+{
+  id: 15,
+  name: 'Falafel Wrap',
+  description: 'Falafel, fresh salad, hummus and tahini wrapped in a soft tortilla.',
+  price: 6.4,
+  image: '/images/Falafel Wrap.jpg',
+  category: 'Savoury',
+  dietaryTags: ['vegan', 'dairy-free'],
+  available: true
+},
+{
+  id: 16,
+  name: 'Chicken Caesar Salad',
+  description: 'Grilled chicken, lettuce, croutons, parmesan and Caesar dressing.',
+  price: 7.2,
+  image: '/images/Chicken Caesar Salad.jpg',
+  category: 'Savoury',
+  dietaryTags: [],
+  available: true
+},
+{
+  id: 17,
+  name: 'Caramel Iced Coffee',
+  description: 'Chilled espresso with milk, ice and caramel syrup.',
+  price: 3.8,
+  image: '/images/Caramel Iced Coffee.jpg',
+  category: 'Drinks',
+  dietaryTags: ['vegetarian'],
+  available: true
+},
+{
+  id: 18,
+  name: 'Mango Smoothie',
+  description: 'A refreshing blend of mango, banana and orange juice.',
+  price: 4.2,
+  image: '/images/Mango Smoothie.jpg',
+  category: 'Drinks',
+  dietaryTags: ['vegan', 'dairy-free'],
+  available: true
+},
+{
+  id: 19,
+  name: 'Lotus Biscoff Cheesecake',
+  description: 'Creamy cheesecake topped with Biscoff spread and biscuit crumbs.',
+  price: 4.5,
+  image: '/images/Lotus Biscoff Cheesecake.jpg',
+  category: 'Sweets',
+  dietaryTags: ['vegetarian'],
+  available: true
+},
+{
+  id: 20,
+  name: 'Chocolate Chip Cookie',
+  description: 'Soft baked cookie packed with milk chocolate chips.',
+  price: 2.5,
+  image: '/images/Chocolate Chip Cookie.jpg',
+  category: 'Sweets',
+  dietaryTags: ['vegetarian'],
+  available: true
+}
 ]
 
 const sandwichOptions = {
