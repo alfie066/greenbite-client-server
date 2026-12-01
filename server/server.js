@@ -236,6 +236,7 @@ const menuItems = [
 
 const sandwichOptions = {
   breads: [
+    { name: 'Standard', price: 3.80 },
     { name: 'Italian White', price: 4.50 },
     { name: 'Honey Oat', price: 4.80 },
     { name: 'Flatbread', price: 4.70 },

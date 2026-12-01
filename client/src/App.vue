@@ -344,7 +344,6 @@
               <div class="col-12 col-md-6 mb-3">
                 <label for="breadType" class="form-label fw-bold">Bread Type</label>
                 <select id="breadType" v-model="customSandwich.bread" class="form-select">
-                  <option value="">Select bread</option>
                   <option v-for="bread in availableOptions.breads" :key="bread.name" :value="bread.name">
                     {{ bread.name }} (+£{{ bread.price.toFixed(2) }})
                   </option>
@@ -354,7 +353,6 @@
               <div class="col-12 col-md-6 mb-3">
                 <label for="cheeseType" class="form-label fw-bold">Cheese</label>
                 <select id="cheeseType" v-model="customSandwich.cheese" class="form-select">
-                  <option value="">Select cheese</option>
                   <option v-for="cheese in availableOptions.cheeses" :key="cheese.name" :value="cheese.name">
                     {{ cheese.name }} (+£{{ cheese.price.toFixed(2) }})
                   </option>
@@ -460,8 +458,8 @@
         <div class="col-12 col-lg-5">
           <div class="d-flex flex-column gap-4">
 
-            <aside class="card confirmation-card shadow-sm border-0">
-              <div class="card page-card shadow-sm border-0 p-4">
+            <aside class="card page-card shadow-sm border-0">
+              <div class="card-body p-4 p-lg-5">
                 <h4 class="fw-bold mb-3">Your Basket</h4>
 
                 <div v-if="basket.length === 0" class="text-secondary">
@@ -473,7 +471,7 @@
                     <div class="d-flex justify-content-between align-items-center">
 
                       <div v-if="item.isCustom">
-                        <h6 class="fw-bold mb-1"> {{ item.name }} (Custom Sandwich)</h6>
+                        <h6 class="fw-bold mb-1"> {{ item.name }} (Custom)</h6>
                         <small class="text-secondary d-block">
                           Bread: {{ item.bread }} | Cheese: {{ item.cheese }}
                         </small>
@@ -1077,8 +1075,8 @@ function showPage(pageName) {
 }
 const customSandwich = ref({
   name: '',
-  bread: '',
-  cheese: '',
+  bread: 'Standard',
+  cheese: 'None',
   toppings: [],
   sauces: [],
   extraNotes: ''
@@ -1099,14 +1097,10 @@ function addToBasket(item) {
 }
 
 function addCustomSandwichToBasket() {
-  if (!customSandwich.value.name.trim()) {
-    alert('Please give your custom sandwich a name!')
-    return
-  }
 
   const newCustomItem = {
     isCustom: true,
-    name: customSandwich.value.name,
+    name: customSandwich.value.name || 'Custom Sandwich',
     bread: customSandwich.value.bread || 'Standard',
     cheese: customSandwich.value.cheese || 'None',
     toppings: customSandwich.value.toppings || [],
@@ -1120,8 +1114,8 @@ function addCustomSandwichToBasket() {
 
   customSandwich.value = {
     name: '',
-    bread: '',
-    cheese: '',
+    bread: 'Standard',
+    cheese: 'None',
     toppings: [],
     sauces: [],
     extraNotes: ''
