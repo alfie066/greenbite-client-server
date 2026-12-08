@@ -625,7 +625,9 @@
 
                         <div v-if="item.isCustom" class="small text-secondary mt-2 mb-2 px-3">
                           <div>
-                            <strong>Bread:</strong> {{ item.bread }} |
+                            <strong>Bread:</strong> {{ item.bread }}
+                          </div>
+                          <div>
                             <strong>Cheese:</strong> {{ item.cheese }}
                           </div>
                           <div v-if="item.toppings?.length">
